@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>ClearLedger — Financial Calculator</title>
+  <meta name="description" content="Free financial calculators for loans, compound interest, and budgets.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="ClearLedger home">
+      <span class="brand-mark">C</span>
+      <span>ClearLedger</span>
+    </a>
+    <a class="github-link" href="https://github.com/rekgotsofetseledwaba-web/thefacelesscaza" target="_blank" rel="noopener">View on GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Personal finance tools</p>
+      <h1>Plan with clarity.</h1>
+      <p>Estimate repayments, project savings, and understand your monthly cash flow.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Calculators">
+      <button class="tab active" data-panel="loan" type="button">Loan</button>
+      <button class="tab" data-panel="investment" type="button">Compound interest</button>
+      <button class="tab" data-panel="budget" type="button">Budget</button>
+    </nav>
+
+    <section class="calculator-shell">
+      <div class="panel active" id="loan-panel">
+        <form id="loan-form" class="form-grid">
+          <label>Loan amount
+            <span class="input-wrap"><span>$</span><input id="loanAmount" type="number" min="0" step="100" value="250000" required></span>
+          </label>
+          <label>Annual interest rate
+            <span class="input-wrap"><input id="loanRate" type="number" min="0" max="100" step="0.01" value="6.5" required><span>%</span></span>
+          </label>
+          <label>Term
+            <span class="input-wrap"><input id="loanYears" type="number" min="1" max="100" step="1" value="30" required><span>years</span></span>
+          </label>
+        </form>
+        <div class="results" aria-live="polite">
+          <article class="result-primary"><span>Monthly payment</span><strong id="loanPayment">$1,580.17</strong></article>
+          <article><span>Total payments</span><strong id="loanTotal">$568,860.65</strong></article>
+          <article><span>Total interest</span><strong id="loanInterest">$318,860.65</strong></article>
+        </div>
+      </div>
+
+      <div class="panel" id="investment-panel">
+        <form id="investment-form" class="form-grid">
+          <label>Starting amount
+            <span class="input-wrap"><span>$</span><input id="initialAmount" type="number" min="0" step="100" value="10000" required></span>
+          </label>
+          <label>Monthly contribution
+            <span class="input-wrap"><span>$</span><input id="monthlyContribution" type="number" min="0" step="10" value="500" required></span>
+          </label>
+          <label>Annual return
+            <span class="input-wrap"><input id="annualReturn" type="number" min="-100" max="100" step="0.1" value="7" required><span>%</span></span>
+          </label>
+          <label>Time period
+            <span class="input-wrap"><input id="investmentYears" type="number" min="1" max="100" step="1" value="20" required><span>years</span></span>
+          </label>
+        </form>
+        <div class="results" aria-live="polite">
+          <article class="result-primary"><span>Future balance</span><strong id="futureBalance">$296,532.69</strong></article>
+          <article><span>Total contributed</span><strong id="totalContributed">$130,000.00</strong></article>
+          <article><span>Investment growth</span><strong id="investmentGrowth">$166,532.69</strong></article>
+        </div>
+      </div>
+
+      <div class="panel" id="budget-panel">
+        <form id="budget-form" class="form-grid">
+          <label>Monthly income
+            <span class="input-wrap"><span>$</span><input id="budgetIncome" type="number" min="0" step="100" value="5000" required></span>
+          </label>
+          <label>Housing
+            <span class="input-wrap"><span>$</span><input id="housing" type="number" min="0" step="10" value="1800" required></span>
+          </label>
+          <label>Food & groceries
+            <span class="input-wrap"><span>$</span><input id="food" type="number" min="0" step="10" value="600" required></span>
+          </label>
+          <label>Transportation
+            <span class="input-wrap"><span>$</span><input id="transport" type="number" min="0" step="10" value="500" required></span>
+          </label>
+          <label>Utilities
+            <span class="input-wrap"><span>$</span><input id="utilities" type="number" min="0" step="10" value="300" required></span>
+          </label>
+          <label>Other expenses
+            <span class="input-wrap"><span>$</span><input id="other" type="number" min="0" step="10" value="700" required></span>
+          </label>
+        </form>
+        <div class="results" aria-live="polite">
+          <article class="result-primary"><span>Remaining</span><strong id="budgetRemaining">$1,100.00</strong></article>
+          <article><span>Total expenses</span><strong id="budgetExpenses">$3,900.00</strong></article>
+          <article><span>Savings rate</span><strong id="savingsRate">22.0%</strong></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>ClearLedger · Calculations are estimates, not financial advice.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
